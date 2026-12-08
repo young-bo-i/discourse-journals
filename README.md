@@ -143,6 +143,12 @@
   每个期刊页都带这两个链接，爬虫曾占到这个接口 99% 的流量，每次都要完整拉一遍上游文件：现在爬虫（core
   `CrawlerDetection`）直接 403、不碰上游，响应一律带 `X-Robots-Tag: noindex`，robots.txt 也对所有爬虫组
   `Disallow: /journals/*/submission/`。注意站点若在后台保存过自定义 robots.txt，插件加的规则不会生效。
+- `GET /journal/:api_id`（**公开、匿名**）：交给上游的期刊跳转链接，`api_id` 是上游期刊 ID（开放接口的 `id`，即话题上的
+  `discourse_journals_api_id`）。找到期刊话题就 301 到话题；话题作为重复副本被合并掉的旧 id，按副本 URL 的 permalink
+  跟到保留的话题；都找不到就 302 到期刊分类页（之后同步出了话题，同一链接会改跳话题，所以不能用 301）。
+  路径用单数 `/journal/`，不和 `/journals/*` 共用前缀；上游会把它写死，管理页「上游跳转链接」一栏显示完整地址。
+  浏览器跳转后仍带着上游的 Referer：上游链接不要加 `rel="noreferrer"`，否则 core 的引荐统计拿不到来源，
+  没有 Referer 的话题访问还可能被站点的防爬规则拦下。
 
 Jobs：`AnalyzeMapping`、`ApplyMapping`（`retry: 0`）、`DeleteAllJournals`、`SyncCovers`（`retry: 0`）。
 MessageBus 频道：`/journals/mapping`、`/journals/mapping-apply`、`/journals/delete`、`/journals/cover-sync`。
@@ -243,10 +249,11 @@ app/
                                    cover_sync.rb（封面同步状态）
   controllers/discourse_journals/  admin_mapping_controller.rb · admin_covers_controller.rb ·
                                    submission_controller.rb（投稿须知/模板下载代理） ·
+                                   upstream_links_controller.rb（上游期刊跳转链接） ·
                                    index_now_controller.rb（IndexNow 验证文件）
   services/discourse_journals/     api_client（唯一出网口，负责鉴权/重试/限流）· title_matcher ·
                                    api_data_transformer · field_normalizer ·
-                                   journal_upserter · journal_tag_manager · mapping_applier ·
+                                   journal_upserter · journal_topic_lookup · journal_tag_manager · mapping_applier ·
                                    master_record_renderer · svg_chart_builder ·
                                    journal_seo_context · journal_suggested_provider ·
                                    outdated_marker · bulk_topic_deleter · duplicate_topic_merger · apply_lock ·

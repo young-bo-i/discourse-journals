@@ -330,12 +330,7 @@ module DiscourseJournals
 
       topic_id =
         PerformanceLogger.measure("sync.lookup_by_api_id", source_type: "api_id") do
-          TopicCustomField
-            .joins("INNER JOIN topics ON topics.id = topic_custom_fields.topic_id")
-            .where(name: "discourse_journals_api_id", value: api_id.to_s)
-            .where(topics: { category_id: category.id, deleted_at: nil })
-            .order("topics.id ASC")
-            .pick(:topic_id)
+          JournalTopicLookup.live_topic_id(api_id, category.id)
         end
 
       Topic.find_by(id: topic_id) if topic_id

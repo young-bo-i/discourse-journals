@@ -762,6 +762,34 @@
   }
 }
 
+.journals-upstream-link {
+  &__desc {
+    margin: 0 0 12px;
+    color: var(--primary-medium);
+    font-size: 0.9em;
+  }
+
+  &__url {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  &__code {
+    flex: 1;
+    padding: 8px 12px;
+    border-radius: 4px;
+    background: var(--primary-very-low);
+    overflow-wrap: anywhere;
+  }
+
+  &__rules {
+    margin: 12px 0 0;
+    color: var(--primary-medium);
+    font-size: 0.9em;
+  }
+}
+
 .journals-topic-state {
   &__desc {
     margin: 0 0 12px;

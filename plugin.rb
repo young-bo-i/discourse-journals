@@ -35,6 +35,7 @@ after_initialize do
   require_relative "app/services/discourse_journals/field_normalizer"
   require_relative "app/services/discourse_journals/master_record_renderer"
   require_relative "app/services/discourse_journals/cooked_rerenderer"
+  require_relative "app/services/discourse_journals/journal_topic_lookup"
   require_relative "app/services/discourse_journals/journal_upserter"
   require_relative "app/services/discourse_journals/journal_summary"
   require_relative "app/services/discourse_journals/journal_seo_context"
@@ -648,6 +649,12 @@ after_initialize do
     # template downloads, which sit behind the API key a browser cannot send.
     get "/journals/:api_id/submission/:kind" => "discourse_journals/submission#show",
         :constraints => { api_id: /\d+/, kind: /guideline|latex/ }
+
+    # Public: the journal link given to upstream, by upstream record id. Upstream
+    # sites hard-code this path and the admin page shows it, so keep it stable.
+    get "/journal/:api_id" => "discourse_journals/upstream_links#show",
+        :constraints => { api_id: /\d+/ },
+        :format => false
 
     # Public: IndexNow ownership file, which the protocol requires at the site root.
     get "/:key" => "discourse_journals/index_now#key_file",

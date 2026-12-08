@@ -12,6 +12,13 @@ en:
       admin:
         heading: "Journals"
         subtitle: "Journal Data Mapping Analysis & Sync"
+        upstream_link:
+          heading: "Upstream journal link"
+          description: "Give this address to the upstream site, with {id} replaced by the upstream journal ID (the id returned by the open API). Visitors are sent to the matching journal topic."
+          found: "Journal topic found: permanent redirect (301) to the topic."
+          not_found: "No journal topic (for example, a journal added upstream since the last sync): temporary redirect (302) to the journal category. Once the journal is synced, the link goes to its topic."
+          copy: "Copy"
+          copied: "Copied"
         mapping:
           heading: "Mapping Analysis"
           description: "Traverse all forum topics and API data, perform title-based matching, and display the full mapping relationships. This process is read-only."

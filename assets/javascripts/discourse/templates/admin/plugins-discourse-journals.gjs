@@ -6,6 +6,7 @@ import { i18n } from "discourse-i18n";
 import JournalsCommentSync from "discourse/plugins/discourse-journals/discourse/components/journals-comment-sync";
 import JournalsCoverSync from "discourse/plugins/discourse-journals/discourse/components/journals-cover-sync";
 import JournalsTopicState from "discourse/plugins/discourse-journals/discourse/components/journals-topic-state";
+import JournalsUpstreamLink from "discourse/plugins/discourse-journals/discourse/components/journals-upstream-link";
 
 export default <template>
   <div class="admin-container journals-admin-page">
@@ -17,6 +18,8 @@ export default <template>
     </div>
 
     <div class="journals-main">
+      <JournalsUpstreamLink />
+
       <section class="journals-section mapping-section">
         <div class="section-header">
           <h3>{{i18n "discourse_journals.admin.mapping.heading"}}</h3>
